@@ -49,7 +49,7 @@ namespace GuildManager
 
                     case 2:
                         Console.WriteLine("=== GUILD ROSTER ===\n");
-                        MenuAction.DisplayHeroes(guild.HiredHeroes);
+                        MenuAction.DisplayHeroes(guild);
                         break;
 
                     case 3:

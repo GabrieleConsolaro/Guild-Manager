@@ -6,9 +6,9 @@ namespace GuildManager.QuestManager
     {
         public List<Quest> Quests { get; private set; } = new List<Quest>()
             {
-                new Quest("001", "Escort the Caravan", "See a merchant and his caravan safely to their destination.", 30, 2),
-                new Quest("002", "Wolves in the Forest", "Drive off the wolf pack preying on travelers along the forest road.", 40, 1),
-                new Quest("003", "The Goblin Cave", "Clear the goblins from their hideout in the mountains.", 60, 3)
+                new Quest("001", "Escort the Caravan", "See a merchant and his caravan safely to their destination.", 30, 50, 2),
+                new Quest("002", "Wolves in the Forest", "Drive off the wolf pack preying on travelers along the forest road.", 40, 20, 1),
+                new Quest("003", "The Goblin Cave", "Clear the goblins from their hideout in the mountains.", 60, 50, 3)
             };
 
 
@@ -18,7 +18,7 @@ namespace GuildManager.QuestManager
             int selectedHero = 0;
 
             selected = Menu.ScrollMenu(Quests, selected, quest =>
-                $"{quest.QuestName}  |  {quest.QuestReward} gold  |  {quest.DaysToCompletion}d" +
+                $"{quest.QuestName}  |  {quest.QuestReward["Gold"]} gold  |  {quest.QuestReward["XP"]} xp  |  {quest.DaysToCompletion}d" +
                 $"{Environment.NewLine}    {quest.QuestDescription}");
 
             if(selected != -1)

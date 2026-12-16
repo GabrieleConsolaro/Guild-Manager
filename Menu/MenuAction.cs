@@ -36,6 +36,16 @@ namespace GuildManager.Menus
             HeroBoard.DisplayHeroes(heroes);
         }
 
+        public static void DisplayHeroes(Guild guild)
+        {
+            if (Utility.ListCount(guild.HiredHeroes) == 0)
+            {
+                Console.WriteLine("  No heroes on this list.");
+                return;
+            }
+            guild.DisplayHeroes();
+        }
+
         public static void PassTheDay(Guild guild)
         {
             if(guild.AssignedQuests.Count == 0)
@@ -56,7 +66,7 @@ namespace GuildManager.Menus
 
             foreach (Quest quest in quests)
             {
-                Console.WriteLine($"  Quest complete: {quest.QuestName}. The guild earned {quest.QuestReward} gold.");
+                Console.WriteLine($"  Quest complete: {quest.QuestName}. The guild earned {quest.QuestReward["Gold"]} gold.");
             }
         }
 
